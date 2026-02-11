@@ -22,14 +22,15 @@ export default function () {
   return (
     <div>
       <h2>product list</h2>
-      <ProductCard image={device[0].image} name={device[0].name} price={device[0].price} />
-       <ProductCard image={device[1].image} name={device[1].name} price={device[1].price} />
-        <ProductCard image={device[2].image} name={device[2].name} price={device[2].price} />
-
-
-      
-    
-  
+      {
+        device.map((l,i) => (
+           <ProductCard image={l.image} name={l.name} price={l.price} key={i}>
+</ProductCard>
+        ))}
+        
     </div>
-  )
+  );
 }
+     
+       {/* <ProductCard image={device[1].image} name={device[1].name} price={device[1].price} />
+        <ProductCard image={device[2].image} name={device[2].name} price={device[2].price} /> */}
